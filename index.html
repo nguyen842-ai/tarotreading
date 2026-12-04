@@ -2,10 +2,10 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Trạm Lắng Nghe Vũ Trụ © 2026 All Rights Reserved - developed by Nguyen842</title>
     <link rel="icon" type="image/png" href="favicon.PNG">
-        <!-- Đặt icon cho trình duyệt chung và Android -->
+    <!-- Đặt icon cho trình duyệt chung và Android -->
     <link rel="icon" type="image/jpeg" href="IMG_3987.png">
     
     <!-- Đặt icon cho iOS (iPhone, iPad) -->
@@ -47,7 +47,8 @@
         body {
             background-color: var(--bg-main); color: var(--text-main);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding: 15px 25px; min-height: 100vh; overflow-x: hidden; -webkit-text-size-adjust: 100%;
+            padding: max(15px, env(safe-area-inset-top)) 25px max(25px, env(safe-area-inset-bottom)) 25px;
+            min-height: 100vh; min-height: 100dvh; overflow-x: hidden; -webkit-text-size-adjust: 100%;
             display: flex; flex-direction: column;
         }
 
@@ -120,7 +121,7 @@
         #status-message { grid-area: status; margin: 0; font-size: 0.85rem; font-style: italic; color: var(--text-muted); text-align: center; }
 
         input[type="text"], select {
-            width: 100%; padding: 12px; font-size: 0.95rem; font-family: 'Courier New', monospace;
+            width: 100%; padding: 12px; font-size: 16px; font-family: 'Courier New', monospace;
             color: var(--p7); background-color: #000; border: 2px solid var(--p5); border-radius: 0;
             outline: none; transition: all 0.3s ease; box-shadow: 4px 4px 0 var(--p4); -webkit-appearance: none; appearance: none;
         }
@@ -166,7 +167,8 @@
             position: absolute; top: calc(100% + 5px); left: 0; width: 100%; background-color: #000;
             border: 2px solid var(--p5); border-radius: 8px; box-shadow: 4px 4px 0 var(--p4);
             display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(-10px);
-            transition: all 0.3s ease; max-height: 220px; overflow-y: auto; z-index: 1001; 
+            transition: all 0.3s ease; max-height: 220px; overflow-y: auto; z-index: 1001;
+            -webkit-overflow-scrolling: touch;
         }
         .custom-select.active .options-list { opacity: 1; visibility: visible; transform: translateY(0); }
         
@@ -195,14 +197,14 @@
         }
 
         #intro-dynamic-content { margin-top: 30px; width: 100%; display: none; }
-        .intro-card { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; text-align: left; box-shadow: 0 6px 15px rgba(0,0,0,0.5); backdrop-filter: blur(5px); width: 100%;}
+        .intro-card { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; text-align: left; box-shadow: 0 6px 15px rgba(0,0,0,0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); width: 100%;}
         .intro-card h2 { color: var(--accent-gold); margin-bottom: 15px; font-size: 1.3rem; border-bottom: 1px dashed rgba(190, 46, 214, 0.4); padding-bottom: 8px; text-align: center;}
         .intro-card p { color: var(--text-main); line-height: 1.8; font-size: 0.95rem; }
 
         /* ================= BỐ CỤC TRẢI BÀI TỰ ĐỘNG GIÃN ================= */
         .app-layout { display: flex; gap: 20px; align-items: stretch; flex-grow: 1; width: 100%; }
         .panel-left { flex: 1 1 50%; display: flex; flex-direction: column; border-right: 1px solid rgba(138, 0, 194, 0.3); padding-right: 15px; }
-        .panel-right { flex: 1 1 50%; display: flex; flex-direction: column; position: relative; }
+        .panel-right { flex: 1 1 50%; display: flex; flex-direction: column; position: relative; min-width: 0; }
 
         /* THẺ THÔNG TIN TRẢI BÀI (GLOWING CARD) */
         .info-card-wrap {
@@ -223,13 +225,10 @@
         .tarot-board.classic_croix { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto auto; gap: 45px 15px; justify-items: center; align-items: center; }
         .classic_croix .card-slot:nth-child(1) { grid-area: 2 / 1; } .classic_croix .card-slot:nth-child(2) { grid-area: 2 / 3; } .classic_croix .card-slot:nth-child(3) { grid-area: 1 / 2; } .classic_croix .card-slot:nth-child(4) { grid-area: 3 / 2; } .classic_croix .card-slot:nth-child(5) { grid-area: 2 / 2; } 
         .tarot-board.classic_celtique { display: grid; grid-template-columns: 1fr 1.2fr 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 40px 10px; justify-items: center; align-items: center; }
-       /* Lá số 1: Cho phép nổi lên trên (z-index: 10) khi hover để dễ lật */
-.classic_celtique .card-slot:nth-child(1) { grid-area: 2 / 2 / 4 / 3; z-index: 1; margin-top: 20px; transition: z-index 0.3s ease; }
-.classic_celtique .card-slot:nth-child(1):hover { z-index: 10; } 
-
-/* Lá số 2: Ép luôn xoay ngang 90 độ, kể cả khi trỏ chuột vào (hover) */
-.classic_celtique .card-slot:nth-child(2) { grid-area: 2 / 2 / 4 / 3; transform: rotate(90deg) !important; z-index: 2; margin-top: 20px; } 
-.classic_celtique .card-slot:nth-child(2):not(.flipped):hover { transform: scale(1.05) rotate(90deg) !important; }
+        .classic_celtique .card-slot:nth-child(1) { grid-area: 2 / 2 / 4 / 3; z-index: 1; margin-top: 20px; transition: z-index 0.3s ease; }
+        .classic_celtique .card-slot:nth-child(1):hover { z-index: 10; } 
+        .classic_celtique .card-slot:nth-child(2) { grid-area: 2 / 2 / 4 / 3; transform: rotate(90deg) !important; z-index: 2; margin-top: 20px; } 
+        .classic_celtique .card-slot:nth-child(2):not(.flipped):hover { transform: scale(1.05) rotate(90deg) !important; }
         .classic_celtique .card-slot:nth-child(3) { grid-area: 1 / 2 / 2 / 3; } .classic_celtique .card-slot:nth-child(4) { grid-area: 4 / 2 / 5 / 3; } .classic_celtique .card-slot:nth-child(5) { grid-area: 2 / 1 / 4 / 2; } .classic_celtique .card-slot:nth-child(6) { grid-area: 2 / 3 / 4 / 4; } .classic_celtique .card-slot:nth-child(7) { grid-area: 4 / 4 / 5 / 5; } .classic_celtique .card-slot:nth-child(8) { grid-area: 3 / 4 / 4 / 5; } .classic_celtique .card-slot:nth-child(9) { grid-area: 2 / 4 / 3 / 5; } .classic_celtique .card-slot:nth-child(10) { grid-area: 1 / 4 / 2 / 5; }
         .tarot-board.mystic_tree { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: repeat(7, auto); gap: 45px 15px; justify-items: center; align-items: center; margin: 25px 0; width: 100%; }
         .mystic_tree .card-slot:nth-child(1) { grid-area: 1 / 2; } .mystic_tree .card-slot:nth-child(2) { grid-area: 2 / 3; } .mystic_tree .card-slot:nth-child(3) { grid-area: 2 / 1; } .mystic_tree .card-slot:nth-child(4) { grid-area: 3 / 3; } .mystic_tree .card-slot:nth-child(5) { grid-area: 3 / 1; } .mystic_tree .card-slot:nth-child(6) { grid-area: 4 / 2; } .mystic_tree .card-slot:nth-child(7) { grid-area: 5 / 3; } .mystic_tree .card-slot:nth-child(8) { grid-area: 5 / 1; } .mystic_tree .card-slot:nth-child(9) { grid-area: 6 / 2; } .mystic_tree .card-slot:nth-child(10) { grid-area: 7 / 2; }
@@ -247,14 +246,26 @@
         .card-front img, .card-back img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; pointer-events: none; }
         .card-slot .card-inner .card-back img.card-reversed { transform: rotate(180deg); }
 
-        /* VÙNG HIỂN THỊ KẾT QUẢ */
+        /* VÙNG HIỂN THỊ KẾT QUẢ (VÁ LỖI HIỂN THỊ & CUỘN TRÊN IOS) */
         .loading-dots::after { content: ''; animation: dots 1.4s infinite; }
         @keyframes dots { 0% {content:'';} 25% {content:'.';} 50% {content:'..';} 75% {content:'...';} }
 
         .reading-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; color: var(--p4); font-size: 0.9rem; font-style: italic; gap: 10px; padding: 20px; min-height: 200px; }
         .placeholder-icon { font-size: 2.5rem; opacity: 0.4; }
-        #reading-result { background: var(--bg-panel); border: 1px solid var(--p5); padding: 16px; border-radius: 10px; text-align: left; line-height: 1.7; font-size: 0.9rem; display: none; box-shadow: 0 0 20px rgba(138,0,194,0.2); flex: 1; overflow-y: auto; max-height: calc(100vh - 160px); backdrop-filter: blur(5px); }
-        .copy-btn-wrap { display: flex; justify-content: flex-end; margin-top: 15px; padding-top: 10px; border-top: 1px dashed var(--p4); }
+        #reading-result {
+            background: var(--bg-panel); border: 1px solid var(--p5); padding: 16px; border-radius: 10px;
+            text-align: left; line-height: 1.7; font-size: 0.9rem; display: none;
+            box-shadow: 0 0 20px rgba(138,0,194,0.2); flex: 1;
+            overflow-y: auto; -webkit-overflow-scrolling: touch;
+            max-height: calc(100dvh - 160px);
+            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+        }
+        #reading-content {
+            width: 100%;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+        .copy-btn-wrap { display: flex; justify-content: flex-end; margin-top: 15px; padding-top: 10px; border-top: 1px dashed var(--p4); flex-shrink: 0; }
         #btn-copy { display: flex; align-items: center; gap: 4px; padding: 6px 12px; font-size: 0.8rem; font-weight: bold; color: #fff; background: var(--p3); border: 2px solid #000; border-radius: 0; cursor: pointer; transition: 0.2s; box-shadow: 2px 2px 0 #000;}
         #btn-copy:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #000; }
         #btn-copy.copied { background-color: var(--p6); color: #000; }
@@ -262,48 +273,57 @@
         #reading-result::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
         #reading-result::-webkit-scrollbar-thumb { background: var(--p5); border-radius: 4px; }
 
-        #chat-followup-container { display: none; margin-top: 20px; border-top: 1px dashed var(--p4); padding-top: 18px; }
+        #chat-followup-container { display: none; margin-top: 20px; border-top: 1px dashed var(--p4); padding-top: 18px; flex-shrink: 0; }
         #chat-history { display: flex; flex-direction: column; gap: 12px; margin-bottom: 15px; }
-        .chat-bubble-user { background: rgba(0, 0, 0, 0.6); padding: 12px 14px; border-radius: 10px; border-left: 3px solid var(--p6); font-size: 0.9rem; line-height: 1.6; }
-        .chat-bubble-ai { background: rgba(190, 46, 214, 0.15); padding: 14px; border-radius: 10px; border-left: 3px solid var(--p8); font-size: 0.9rem; line-height: 1.7; }
-    /* ================= CARD GIỚI THIỆU READER ================= */
-.reader-card {
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px dashed var(--p4);
-    border-radius: 15px;
-    padding: 30px 25px;
-    text-align: center;
-    max-width: 90%;
-    box-shadow: inset 0 0 20px rgba(138, 0, 194, 0.1);
-    backdrop-filter: blur(5px);
-    transition: all 0.3s ease;
-}
-.reader-avatar {
-    font-size: 3.5rem;
-    margin-bottom: 15px;
-    filter: drop-shadow(0 0 15px var(--p6));
-}
-.reader-name {
-    color: var(--accent-gold);
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    border-bottom: 1px solid rgba(190, 46, 214, 0.3);
-    padding-bottom: 12px;
-}
-.reader-desc {
-    color: var(--p9);
-    font-size: 0.95rem;
-    line-height: 1.8;
-    font-style: italic;
-}
-        /* ================= RESPONSIVE ================= */
+        .chat-bubble-user { background: rgba(0, 0, 0, 0.6); padding: 12px 14px; border-radius: 10px; border-left: 3px solid var(--p6); font-size: 0.9rem; line-height: 1.6; overflow-wrap: break-word; }
+        .chat-bubble-ai { background: rgba(190, 46, 214, 0.15); padding: 14px; border-radius: 10px; border-left: 3px solid var(--p8); font-size: 0.9rem; line-height: 1.7; overflow-wrap: break-word; }
+
+        /* ================= CARD GIỚI THIỆU READER ================= */
+        .reader-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed var(--p4);
+            border-radius: 15px;
+            padding: 30px 25px;
+            text-align: center;
+            max-width: 90%;
+            box-shadow: inset 0 0 20px rgba(138, 0, 194, 0.1);
+            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        .reader-avatar {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 15px var(--p6));
+        }
+        .reader-name {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(190, 46, 214, 0.3);
+            padding-bottom: 12px;
+        }
+        .reader-desc {
+            color: var(--p9);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* ================= RESPONSIVE CHO MOBILE & IOS ================= */
         @media (max-width: 992px) {
+            body { padding: max(12px, env(safe-area-inset-top)) 15px max(25px, env(safe-area-inset-bottom)) 15px; }
             .controls-inner { grid-template-areas: "q" "reader" "sys" "spread" "btns" "status" !important; grid-template-columns: 1fr !important; padding: 12px; }
             .btn-group { width: 100% !important; }
             .app-layout { flex-direction: column; }
-            .panel-left, .panel-right { max-width: 100%; border: none; padding-right: 0;}
+            .panel-left, .panel-right { max-width: 100%; border: none; padding-right: 0; }
+            /* Cho phép khung kết quả tự động mở rộng hết câu trả lời trên điện thoại, tránh bị kẹt thanh cuộn của iOS */
+            #reading-result {
+                max-height: none !important;
+                overflow-y: visible !important;
+                flex: none !important;
+            }
         }
         @media (max-width: 768px) {
             .tarot-board.classic_croix, .tarot-board.classic_celtique, .tarot-board.mystic_tree { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 52px 16px !important; padding-top: 15px; }
@@ -417,12 +437,12 @@
 
             <div class="panel-right">
                 <div class="reading-placeholder" id="reading-placeholder">
-    <div id="reader-profile-card" class="reader-card animate__animated">
-        <div id="reader-avatar" class="reader-avatar">🌸</div>
-        <h3 id="reader-name" class="reader-name">Amelia</h3>
-        <p id="reader-desc" class="reader-desc">Đang kết nối tâm thức...</p>
-    </div>
-</div>
+                    <div id="reader-profile-card" class="reader-card animate__animated">
+                        <div id="reader-avatar" class="reader-avatar">🌸</div>
+                        <h3 id="reader-name" class="reader-name">Amelia</h3>
+                        <p id="reader-desc" class="reader-desc">Đang kết nối tâm thức...</p>
+                    </div>
+                </div>
 
                 <div id="reading-result">
                     <div id="reading-content"></div>
@@ -445,8 +465,15 @@
         </div>
     </div>
 
-    <!-- NẠP PROMPTS VÀ CHẠY SCRIPTS SAU CÙNG (KHẮC PHỤC LỖI) -->
-    <script src="prompts.js"></script>
+    <!-- NẠP PROMPTS CHỐNG CACHE CŨ TRÊN SAFARI & HOME SCREEN IOS -->
+    <script>
+        (function() {
+            var s = document.createElement('script');
+            s.src = 'prompts.js?v=' + Math.floor(Date.now() / 60000); // Làm mới cache mỗi phút
+            s.async = false;
+            document.write(s.outerHTML);
+        })();
+    </script>
 
     <script>
         // DOM Elements
@@ -481,6 +508,7 @@
         let currentSessionContext = "";
         let dynamicIntroData = []; 
         let isAnimatingIntro = false;
+        let lastPlainReadingText = ""; // Lưu bản văn bản thuần để copy chính xác 100% trên iOS
         
         // Constants
         const REVERSAL_THRESHOLD = 30; 
@@ -515,27 +543,67 @@
             "perfection", "perseverance", "prayer", "quest", "recovery", "rejection", "release", "renewal", "selfworth", "service", "soulmate", "trickery", "vanity", "victim", "wisdom", "workaholic"
         ];
 
-// Hàm cập nhật giao diện Reader
-function updateReaderProfile(readerKey) {
-    const profile = readerProfiles[readerKey];
-    if (!profile) return;
-    
-    const card = document.getElementById("reader-profile-card");
-    const avatar = document.getElementById("reader-avatar");
-    const name = document.getElementById("reader-name");
-    const desc = document.getElementById("reader-desc");
+        // ================= HÀM TRÍCH XUẤT & XỬ LÝ AN TOÀN KẾT QUẢ AI =================
+        function escapeHtmlSafe(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
 
-    // Xóa class cũ để ép trình duyệt chạy lại animation
-    card.classList.remove("animate__fadeIn");
-    void card.offsetWidth; // Kích hoạt reflow
-    
-    avatar.textContent = profile.icon;
-    name.textContent = profile.title;
-    desc.textContent = profile.desc;
-    
-    // Thêm lại class animation
-    card.classList.add("animate__fadeIn");
-}
+        function formatAiTextToHtml(rawText) {
+            // 1. Escape các dấu < > để AI viết mũi tên hoặc ngoặc nhọn không làm đứt DOM trên Safari WebKit
+            let safe = escapeHtmlSafe(rawText);
+            // 2. Render Markdown in đậm (**...**) kể cả khi xuống dòng và in nghiêng (*...*)
+            safe = safe.replace(/\*\*([\s\S]*?)\*\*/g, '<b>$1</b>');
+            safe = safe.replace(/(^|[^\*])\*([^\*\n]+)\*/g, '$1<i>$2</i>');
+            // 3. Đổi xuống dòng thành <br>
+            safe = safe.replace(/\r\n|\r|\n/g, '<br>');
+            return safe;
+        }
+
+        function extractGeminiResponse(data) {
+            const candidate = data?.candidates?.[0];
+            if (!candidate) {
+                return { text: "", finishReason: "NO_CANDIDATE" };
+            }
+            const parts = candidate?.content?.parts || [];
+            // Lọc bỏ part suy nghĩ nội bộ (thought: true) của Gemini 2.5/3 nếu có, và nối toàn bộ các part văn bản
+            const textChunks = parts
+                .filter(part => !part.thought && typeof part.text === "string")
+                .map(part => part.text);
+            
+            const fullText = textChunks.length > 0 
+                ? textChunks.join("") 
+                : parts.map(p => p?.text || "").join("");
+
+            return {
+                text: fullText,
+                finishReason: candidate.finishReason || "STOP"
+            };
+        }
+
+        // Hàm cập nhật giao diện Reader
+        function updateReaderProfile(readerKey) {
+            if (typeof readerProfiles === 'undefined' || !readerProfiles) return;
+            const profile = readerProfiles[readerKey];
+            if (!profile) return;
+            
+            const card = document.getElementById("reader-profile-card");
+            const avatar = document.getElementById("reader-avatar");
+            const name = document.getElementById("reader-name");
+            const desc = document.getElementById("reader-desc");
+
+            card.classList.remove("animate__fadeIn");
+            void card.offsetWidth;
+            
+            avatar.textContent = profile.icon;
+            name.textContent = profile.title;
+            desc.textContent = profile.desc;
+            
+            card.classList.add("animate__fadeIn");
+        }
+
         const modernSpreadsHTML = `
             <option value="intent_all">TOÀN DIỆN (What, Why, How, When, Who?)</option>
             <option value="intent_what">WHAT / YES-NO</option>
@@ -660,7 +728,7 @@ function updateReaderProfile(readerKey) {
             const apiUrl = 'https://tarotreading-eight.vercel.app/api/sheets';
 
             try {
-                const response = await fetch(apiUrl);
+                const response = await fetch(apiUrl, { cache: 'no-store' });
                 const data = await response.json();
 
                 if (data.valueRanges && data.valueRanges.length > 0) {
@@ -672,7 +740,6 @@ function updateReaderProfile(readerKey) {
                     const emojiRegex = /([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g;
                     
                     let cleanTitle = welcomeTitleRaw.replace(emojiRegex, '').trim();
-                    // Xuống dòng cụm TRẠM LẮNG NGHE VŨ TRỤ
                     cleanTitle = cleanTitle.replace(/(TRẠM LẮNG NGHE VŨ TRỤ)/i, "<br>$1");
                     document.getElementById('welcome-card-title').innerHTML = cleanTitle;
                     
@@ -778,20 +845,44 @@ function updateReaderProfile(readerKey) {
             chatContainer.style.display = "none";
             chatHistory.innerHTML = "";
             currentSessionContext = "";
+            lastPlainReadingText = "";
         }
 
+        // Hỗ trợ copy ổn định trên cả iOS Standalone WebApp & Safari
         btnCopy.addEventListener("click", () => {
-            const text = readingContent.innerText || readingContent.textContent;
+            const text = lastPlainReadingText || readingContent.innerText || readingContent.textContent;
             if (!text) return;
-            navigator.clipboard.writeText(text).then(() => {
+
+            const onCopySuccess = () => {
                 btnCopy.classList.add("copied");
                 document.getElementById("copy-label").textContent = "Đã copy!";
                 setTimeout(() => {
                     btnCopy.classList.remove("copied");
                     document.getElementById("copy-label").textContent = "Sao chép";
                 }, 2000);
-            });
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onCopySuccess).catch(() => fallbackCopyText(text, onCopySuccess));
+            } else {
+                fallbackCopyText(text, onCopySuccess);
+            }
         });
+
+        function fallbackCopyText(text, callback) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand("copy");
+                if (callback) callback();
+            } catch (e) {}
+            document.body.removeChild(ta);
+        }
 
         function startCooldown(seconds) {
             let timeLeft = seconds;
@@ -818,7 +909,7 @@ function updateReaderProfile(readerKey) {
             
             let readerInfo = { displayName: selectedReader, title: selectedReader };
             if (typeof READER_PERSONAS !== 'undefined') {
-                 readerInfo = READER_PERSONAS[selectedReader] || READER_PERSONAS["amelia"];
+                readerInfo = READER_PERSONAS[selectedReader] || READER_PERSONAS["amelia"];
             }
             
             showReading();
@@ -827,10 +918,13 @@ function updateReaderProfile(readerKey) {
             readingContent.innerHTML = `🔮 <span class="loading-dots">Đang giải mã tín hiệu</span>`;
             chatContainer.style.display = "none";
             chatHistory.innerHTML = "";
+            lastPlainReadingText = "";
 
             let promptText = "";
             if (typeof buildMainReadingPrompt === 'function') {
                 promptText = buildMainReadingPrompt(selectedReader, question, spreadMode, drawnCardsList);
+            } else {
+                promptText = `Hãy đóng vai Tarot Reader ${readerInfo.title}, giải bài chi tiết và trọn vẹn cho câu hỏi: "${question}". Các lá bài đã bốc: ${drawnCardsList.map(c => c.name + (c.reversed ? ' (ngược)' : '')).join(", ")}.`;
             }
 
             const apiUrl = "https://tarotreading-eight.vercel.app/api/gemini";
@@ -838,6 +932,7 @@ function updateReaderProfile(readerKey) {
             try {
                 const response = await fetch(apiUrl, {
                     method: 'POST',
+                    cache: 'no-store',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ prompt: promptText })
                 });
@@ -852,20 +947,36 @@ function updateReaderProfile(readerKey) {
                         readingContent.innerHTML = `🌠 Tín hiệu chập chờn! Hãy thử xào bài và bốc lại nhé! ✨`;
                     }
                 } else {
-                    let aiResponse = data.candidates[0].content.parts[0].text;
-                    aiResponse = aiResponse.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>'); 
-                    aiResponse = aiResponse.replace(/\n/g, '<br>'); 
-                    
-                    readingContent.innerHTML = `${readerInfo.displayName}<br><br>${aiResponse}`;
+                    const { text: rawAiText, finishReason } = extractGeminiResponse(data);
 
-                    currentSessionContext = `
-                    [NGỮ CẢNH TỤ BÀI ĐÃ BỐC]
-                    - Reader đang tư vấn: ${readerInfo.title}
-                    - Câu hỏi gốc: "${question}"
-                    - Các lá bài: ${drawnCardsList.map(c => c.name + (c.reversed ? ' (ngược)' : '')).join(", ")}
-                    - Lời luận giải trước đó: "${aiResponse}"
-                    `;
-                    chatContainer.style.display = "block";
+                    if (!rawAiText) {
+                        readingContent.innerHTML = `🌠 Tín hiệu vũ trụ bị gián đoạn, bạn thử bấm nhận lại lời giải nhé! ✨`;
+                    } else {
+                        const formattedHtml = formatAiTextToHtml(rawAiText);
+                        let truncationNotice = "";
+
+                        // Báo rõ nếu phía Server Vercel đang giới hạn maxOutputTokens làm cụt câu trả lời
+                        if (finishReason === "MAX_TOKENS") {
+                            truncationNotice = `<br><br><div style="padding: 10px; border: 1px dashed var(--p6); border-radius: 8px; font-size: 0.85rem; color: var(--p8);">⚠️ <i>Thông điệp khá dài nên bị chạm giới hạn độ dài phản hồi từ máy chủ (MAX_TOKENS). Bạn có thể gõ <b>"Hãy viết tiếp phần còn lại"</b> ở khung hỏi thêm bên dưới để nghe trọn vẹn nhé!</i></div>`;
+                        }
+
+                        // Lưu bản text sạch để Sao chép đầy đủ
+                        const tempDiv = document.createElement("div");
+                        tempDiv.innerHTML = readerInfo.displayName;
+                        const cleanHeader = tempDiv.textContent || tempDiv.innerText || readerInfo.title;
+                        lastPlainReadingText = `${cleanHeader}\n\n${rawAiText.replace(/\*\*/g, '')}`;
+
+                        readingContent.innerHTML = `${readerInfo.displayName}<br><br>${formattedHtml}${truncationNotice}`;
+
+                        currentSessionContext = `
+                        [NGỮ CẢNH TỤ BÀI ĐÃ BỐC]
+                        - Reader đang tư vấn: ${readerInfo.title}
+                        - Câu hỏi gốc: "${question}"
+                        - Các lá bài: ${drawnCardsList.map(c => c.name + (c.reversed ? ' (ngược)' : '')).join(", ")}
+                        - Lời luận giải trước đó: "${rawAiText}"
+                        `;
+                        chatContainer.style.display = "block";
+                    }
                 }
             } catch (error) {
                 readingContent.innerHTML = "📡 Mất kết nối! Bạn kiểm tra mạng rồi thử lại nha! 🧚‍♀️";
@@ -882,12 +993,14 @@ function updateReaderProfile(readerKey) {
             const selectedReader = readerSelect.value;
             let readerInfo = { title: selectedReader };
             if (typeof READER_PERSONAS !== 'undefined') {
-                 readerInfo = READER_PERSONAS[selectedReader] || READER_PERSONAS["amelia"];
+                readerInfo = READER_PERSONAS[selectedReader] || READER_PERSONAS["amelia"];
             }
+
+            const safeUserMsg = escapeHtmlSafe(userMsg);
 
             chatHistory.innerHTML += `
                 <div class="chat-bubble-user">
-                    <b>👤 Bạn:</b> ${userMsg}
+                    <b>👤 Bạn:</b> ${safeUserMsg}
                 </div>
                 <div id="ai-typing" style="color: var(--text-muted); font-style: italic; padding: 4px; font-size: 0.85rem;">
                     🔮 ${readerInfo.title} đang lắng nghe và suy ngẫm...
@@ -901,11 +1014,14 @@ function updateReaderProfile(readerKey) {
             let followUpPrompt = "";
             if (typeof buildFollowupPrompt === 'function') {
                 followUpPrompt = buildFollowupPrompt(selectedReader, currentSessionContext, userMsg);
+            } else {
+                followUpPrompt = `${currentSessionContext}\n\nNgười dùng hỏi thêm: "${userMsg}". Hãy trả lời tiếp mạch câu chuyện một cách trọn vẹn.`;
             }
 
             try {
                 const response = await fetch("https://tarotreading-eight.vercel.app/api/gemini", {
                     method: 'POST',
+                    cache: 'no-store',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ prompt: followUpPrompt })
                 });
@@ -917,12 +1033,18 @@ function updateReaderProfile(readerKey) {
                 if (data.error) {
                     chatHistory.innerHTML += `<div style="color: #f87171; font-size: 0.85rem;">📡 Mất tín hiệu trả lời, bạn thử gửi lại nhé!</div>`;
                 } else {
-                    let aiMsg = data.candidates[0].content.parts[0].text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+                    const { text: rawFollowupText, finishReason } = extractGeminiResponse(data);
+                    let aiMsgHtml = formatAiTextToHtml(rawFollowupText);
+                    if (finishReason === "MAX_TOKENS") {
+                        aiMsgHtml += `<br><br><i style="color: var(--p8); font-size: 0.8rem;">(Phản hồi chạm giới hạn độ dài của máy chủ — bạn có thể nhắn "Viết tiếp" để đọc nốt nhé!)</i>`;
+                    }
+
                     chatHistory.innerHTML += `
                         <div class="chat-bubble-ai">
-                            <b>${readerInfo.title}:</b><br>${aiMsg}
+                            <b>${readerInfo.title}:</b><br>${aiMsgHtml}
                         </div>
                     `;
+                    currentSessionContext += `\n- Hỏi thêm: "${userMsg}"\n- Trả lời thêm: "${rawFollowupText}"`;
                 }
             } catch (err) {
                 const typingEl = document.getElementById("ai-typing");
@@ -1101,8 +1223,7 @@ function updateReaderProfile(readerKey) {
             fetchIntroData();
             updateSpreadOptions();
             updateReaderProfile(document.querySelector('input[name="ui-reader"]:checked').value); 
-});
-
+        });
     </script>
 </body>
 </html>
