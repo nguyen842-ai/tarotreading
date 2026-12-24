@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
     <style>
-        /* ================= BẢNG MÀU SÁNG ================= */
+        /* ================= BẢNG MÀU SÁNG (VIỀN VÀNG GOLD) ================= */
         :root {
             --bg-outer: #6e828a;
             --bg-outer-grad: radial-gradient(circle at 50% 20%, #7d929b 0%, #586b73 100%);
@@ -37,7 +37,6 @@
             --slate-muted: #6c7c82;
             --accent-bronze: #b89146;
             
-            /* MÀU VIỀN VÀNG GOLD */
             --gold-border: #c9a24b;
             --gold-glow: rgba(201, 162, 75, 0.25);
             
@@ -54,7 +53,7 @@
             --radius-lg: 32px;
         }
 
-        /* ================= BẢNG MÀU TỐI (MẶC ĐỊNH) ================= */
+        /* ================= BẢNG MÀU TỐI (MẶC ĐỊNH - VIỀN CŨ) ================= */
         [data-theme="dark"] {
             --bg-outer: #111619;
             --bg-outer-grad: radial-gradient(circle at 50% 20%, #1a2328 0%, #0d1215 100%);
@@ -69,7 +68,6 @@
             --slate-muted: #b0bfc6;
             --accent-bronze: #c8a26a;
             
-            /* TRẢ LẠI VIỀN MÀU CŨ CHO GIAO DIỆN TỐI */
             --gold-border: #3d4b52;
             --gold-glow: rgba(0, 0, 0, 0.25);
             
@@ -79,27 +77,115 @@
             --hero-fade-mobile: rgba(22, 29, 33, 0.74);
             --body-overlay: rgba(10, 14, 17, 0.45);
         }
-    [data-theme="dark"] .section-divider-title h2,
-     [data-theme="dark"] .zigzag-text h2,
-     [data-theme="dark"] .deck-card-body h3,
-     [data-theme="dark"] .deck-detail-text-side h2,
-     [data-theme="dark"] .panel-heading,
-     [data-theme="dark"] .reader-name,
-     [data-theme="dark"] .card-label,
-     [data-theme="dark"] .style-portrait-card span,
-     [data-theme="dark"] .stat-value,
-     [data-theme="dark"] .pillar-item,
-     [data-theme="dark"] .brand-icon,
-     [data-theme="dark"] .floral-corner,
-     [data-theme="dark"] .step-icon,
-     [data-theme="dark"] .info-card-inner strong {
-         color: var(--slate-primary);
-     }
 
-     [data-theme="dark"] .step-number {
-         background-color: var(--slate-primary);
-         color: #161d21;
-     }
+        /* MÀU CHỮ TIÊU ĐỀ SÁNG RÕ CHO GIAO DIỆN TỐI */
+        [data-theme="dark"] .section-divider-title h2,
+        [data-theme="dark"] .zigzag-text h2,
+        [data-theme="dark"] .deck-card-body h3,
+        [data-theme="dark"] .deck-detail-text-side h2,
+        [data-theme="dark"] .panel-heading,
+        [data-theme="dark"] .reader-name,
+        [data-theme="dark"] .card-label,
+        [data-theme="dark"] .style-portrait-card span,
+        [data-theme="dark"] .stat-value,
+        [data-theme="dark"] .pillar-item,
+        [data-theme="dark"] .brand-icon,
+        [data-theme="dark"] .floral-corner,
+        [data-theme="dark"] .step-icon,
+        [data-theme="dark"] .info-card-inner strong {
+            color: var(--slate-primary);
+        }
+        [data-theme="dark"] .step-number {
+            background-color: var(--slate-primary);
+            color: #161d21;
+        }
+
+        /* ================= MÀN HÌNH LOADING NỀN ẢNH 17 ================= */
+        #page-preloader {
+            position: fixed;
+            inset: 0;
+            background-color: #111619;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            gap: 18px;
+            overflow: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #page-preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            opacity: 0.45;
+            filter: blur(2px);
+            transform: scale(1.03);
+        }
+        .loader-bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(17, 22, 25, 0.35) 0%, rgba(17, 22, 25, 0.85) 100%);
+            z-index: 1;
+        }
+        .loader-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 28px 36px;
+            border-radius: 24px;
+            corner-shape: squircle;
+            background: rgba(22, 29, 33, 0.55);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+        }
+        .loader-ring {
+            width: 52px;
+            height: 52px;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-top-color: #d4af37;
+            border-radius: 50%;
+            animation: spinLoader 1s linear infinite;
+        }
+        @keyframes spinLoader { to { transform: rotate(360deg); } }
+        .loader-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ece6dc;
+            text-align: center;
+        }
+        .loader-bar-wrap {
+            width: 240px;
+            height: 4px;
+            background: rgba(236, 230, 220, 0.16);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8fa9b5 0%, #d4af37 100%);
+            transition: width 0.25s ease;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+        }
+        body.is-loading { overflow: hidden; }
+
         /* ================= RESET & CƠ BẢN ================= */
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; }
@@ -119,7 +205,6 @@
             position: relative;
         }
 
-        /* ẢNH NỀN TOÀN TRANG (ẢNH SỐ 17) */
         .page-global-bg {
             position: fixed;
             inset: 0;
@@ -139,16 +224,9 @@
         }
 
         /* CĂN ĐỀU TOÀN BỘ VĂN BẢN CHÍNH */
-        p,
-        #welcome-card-desc,
-        .deck-detail-text-side p,
-        .zigzag-text p,
-        .step-box p,
-        .reader-desc,
-        #reading-content,
-        .chat-bubble-user,
-        .chat-bubble-ai,
-        .info-card-inner {
+        p, #welcome-card-desc, .deck-detail-text-side p, .zigzag-text p,
+        .step-box p, .reader-desc, #reading-content, .chat-bubble-user,
+        .chat-bubble-ai, .info-card-inner {
             text-align: justify;
             text-justify: inter-word;
         }
@@ -169,7 +247,7 @@
             transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
-        /* ================= HIỆU ỨNG CUỘN TỚI ĐÂU HIỆN RA TỚI ĐÓ ================= */
+        /* ================= SCROLL REVEAL ================= */
         .reveal {
             opacity: 0;
             transform: translateY(28px);
@@ -218,7 +296,7 @@
             border-radius: var(--radius-btn); corner-shape: squircle;
             cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;
         }
-        .theme-toggle-btn:hover { background-color: var(--gold-border); color: #161d21; }
+        .theme-toggle-btn:hover { background-color: var(--slate-primary); color: #161d21; border-color: var(--slate-primary); }
 
         /* ================= HỆ THỐNG TAB ================= */
         .tab-panel { display: none; width: 100%; }
@@ -257,7 +335,7 @@
         .section-divider-title::before, .section-divider-title::after { content: ""; height: 1px; flex: 1; max-width: 140px; background-color: var(--gold-border); opacity: 0.7; }
         .section-divider-title h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-border); text-align: center; }
 
-        /* ================= TIÊU ĐỀ ZIGZAG 2 BÊN + KHUNG ẢNH VIỀN HOA VÀNG GOLD ================= */
+        /* ================= TIÊU ĐỀ ZIGZAG 2 BÊN + KHUNG ẢNH VIỀN HOA ================= */
         .zigzag-header { display: grid; grid-template-columns: 280px 1fr; align-items: center; gap: 36px; margin-bottom: 32px; }
         .zigzag-header.reverse { grid-template-columns: 1fr 280px; }
         .zigzag-header.reverse .floral-frame-box { order: 2; }
@@ -396,7 +474,7 @@
             background-color: var(--bg-input); border: 1px solid var(--gold-border); padding: 8px 10px;
             border-radius: var(--radius-sm); corner-shape: squircle; transition: all 0.18s ease;
         }
-        .radio-input:checked + .radio-text { background-color: var(--gold-border); border-color: var(--gold-border); color: #161d21; font-weight: 700; }
+        .radio-input:checked + .radio-text { background-color: var(--slate-primary); border-color: var(--slate-primary); color: #161d21; font-weight: 700; }
 
         .custom-select { width: 100%; position: relative; cursor: pointer; z-index: 100; }
         .selected-item {
@@ -405,7 +483,7 @@
             padding: 10px 14px; font-size: 0.82rem; font-weight: 500; color: var(--slate-dark);
             display: flex; align-items: center; justify-content: space-between; gap: 8px;
         }
-        .arrow-icon { width: 16px; height: 16px; fill: var(--gold-border); transition: transform 0.25s ease; flex-shrink: 0; }
+        .arrow-icon { width: 16px; height: 16px; fill: var(--slate-primary); transition: transform 0.25s ease; flex-shrink: 0; }
         .custom-select.active .arrow-icon { transform: rotate(180deg); }
         .options-list {
             position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background-color: var(--bg-card);
@@ -415,7 +493,7 @@
         }
         .custom-select.active .options-list { opacity: 1; visibility: visible; transform: translateY(0); }
         .option-item { padding: 10px 14px; color: var(--slate-dark); font-size: 0.8rem; border-bottom: 1px solid var(--bg-surface); }
-        .option-item:hover { background-color: var(--gold-border); color: #161d21; }
+        .option-item:hover { background-color: var(--slate-primary); color: #161d21; }
 
         .action-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
         #status-message { font-size: 0.78rem; color: var(--slate-muted); text-align: center; padding-top: 2px; }
@@ -428,7 +506,7 @@
         }
         .board-stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; pointer-events: none; z-index: 0; }
 
-        /* KHUNG GIỚI THIỆU CÁC LÁ BÀI TRONG SUỐT VIỀN GOLD */
+        /* KHUNG GIỚI THIỆU CÁC LÁ BÀI TRONG SUỐT */
         .info-card-wrap { width: 100%; max-width: 360px; margin: 12px auto; position: relative; z-index: 2; }
         .info-card-inner {
             background: transparent;
@@ -445,7 +523,7 @@
         .info-card-inner strong { color: var(--gold-border); font-size: 0.94rem; display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.8px; text-align: center; }
         .info-card-inner em { color: var(--slate-dark); font-style: normal; font-weight: 600; display: block; text-align: center; margin-bottom: 10px; border-bottom: 1px dashed var(--gold-border); padding-bottom: 6px; }
 
-        /* BÀN LUẬN GIẢI CÓ HÌNH ẢNH NỀN SỐ 16 */
+        /* BÀN LUẬN GIẢI CÓ ẢNH NỀN SỐ 16 */
         .reading-panel-stage {
             position: relative; flex: 1; display: flex; flex-direction: column;
             border-radius: var(--radius-md); corner-shape: squircle; overflow: hidden;
@@ -478,7 +556,7 @@
         .copy-btn-wrap { display: flex; justify-content: flex-start; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--gold-border); }
         #chat-followup-container { display: none; margin-top: 16px; border-top: 1px dashed var(--gold-border); padding-top: 14px; }
         #chat-history { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-        .chat-bubble-user { background-color: var(--bg-surface); padding: 10px 14px; border-radius: var(--radius-sm); corner-shape: squircle; border: 1px solid var(--gold-border); border-left: 3.5px solid var(--gold-border); font-size: 0.84rem; }
+        .chat-bubble-user { background-color: var(--bg-surface); padding: 10px 14px; border-radius: var(--radius-sm); corner-shape: squircle; border: 1px solid var(--gold-border); border-left: 3.5px solid var(--slate-primary); font-size: 0.84rem; }
         .chat-bubble-ai { background-color: var(--bg-card); padding: 12px 14px; border-radius: var(--radius-sm); corner-shape: squircle; border: 1px solid var(--gold-border); border-left: 3.5px solid var(--accent-bronze); font-size: 0.84rem; }
 
         /* LƯỚI BÀI */
@@ -595,6 +673,19 @@
 </head>
 <body>
 
+    <!-- MÀN HÌNH LOADING NỀN ẢNH 17 -->
+    <div id="page-preloader">
+        <img class="loader-bg-img auto-img" data-img-index="17" alt="Loading Background" style="display:none;">
+        <div class="loader-bg-overlay"></div>
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <div class="loader-text" id="loader-percent">Đang tải... 0%</div>
+            <div class="loader-bar-wrap">
+                <div class="loader-bar-fill" id="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- ẢNH NỀN TOÀN TRANG (ẢNH SỐ 17) -->
     <img class="page-global-bg auto-img" data-img-index="17" alt="Ảnh nền trang 17" style="display:none;">
     <div class="page-global-overlay"></div>
@@ -637,7 +728,7 @@
             <!-- HERO -->
             <section class="hero-banner" id="sec-intro">
                 <img class="hero-bg-img auto-img" data-img-index="1" alt="Ảnh nền giới thiệu 1" style="display:none;">
-                <div class="hero-bg-placeholder" id="placeholder-img-1">Khung ảnh số 1 (assets/images/bg/1.*)</div>
+                <div class="hero-bg-placeholder" id="placeholder-img-1">Khung ảnh số 1 (assets/images/BG/1.*)</div>
                 <div class="hero-overlay"></div>
 
                 <div class="hero-content-left reveal visible">
@@ -679,7 +770,7 @@
 
                     <div class="zigzag-text">
                         <h2>Tìm Hiểu Hệ Thống Bài</h2>
-                        <p>Khám phá 3 hệ bài cổ điển và hiện đại được tích hợp tại Trạm. Chạm vào từng bộ bài bên dưới để mở khung giải thích chi tiết 50-50.</p>
+                        <p>Khám phá 3 hệ bài cổ điển và hiện đại được tích hợp tại Trạm.</p>
                     </div>
                 </div>
 
@@ -752,7 +843,7 @@
                             </svg>
                         </div>
                         <h4>Đặt Câu Hỏi &amp; Chọn Reader</h4>
-                        <p>Chuyển sang tab <b>Bốc Bài</b>, nhập điều bạn trăn trở và chọn người đồng hành Amelia, Michael hoặc Joey.</p>
+                        <p>Nhập điều bạn trăn trở và chọn người đồng hành Amelia, Michael hoặc Joey.</p>
                     </div>
 
                     <div class="step-box reveal reveal-delay-2">
@@ -976,7 +1067,7 @@
             applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
         }
 
-        /* ================= HIỆU ỨNG CUỘN TỚI ĐÂU HIỆN RA TỚI ĐÓ ================= */
+        /* ================= SCROLL REVEAL ================= */
         function initScrollReveal() {
             const revealEls = document.querySelectorAll('.reveal');
             if (!('IntersectionObserver' in window)) {
@@ -995,7 +1086,7 @@
             revealEls.forEach(el => observer.observe(el));
         }
 
-        /* ================= TỰ ĐỘNG NẠP ẢNH SỐ 1..17 (MỌI ĐỊNH DẠNG) ================= */
+        /* ================= TỰ ĐỘNG NẠP ẢNH SỐ 1..17 TỪ THƯ MỤC BG ================= */
         const CUSTOM_IMG_FOLDER = "assets/images/BG/";
         const SUPPORTED_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "heic", "avif", "gif", "JPG", "JPEG", "PNG", "WEBP", "HEIC"];
 
@@ -1026,14 +1117,59 @@
         }
 
         function loadNumberedImages() {
-            document.querySelectorAll('.auto-img').forEach(imgEl => {
+            const imgs = Array.from(document.querySelectorAll('.auto-img'));
+            const total = imgs.length;
+            let loaded = 0;
+            let finished = false;
+
+            const preloader = document.getElementById('page-preloader');
+            const bar = document.getElementById('loader-bar');
+            const text = document.getElementById('loader-percent');
+
+            document.body.classList.add('is-loading');
+
+            function finishLoading() {
+                if (finished) return;
+                finished = true;
+                if (bar) bar.style.width = '100%';
+                if (text) text.textContent = 'Sẵn sàng... 100%';
+                setTimeout(() => {
+                    if (preloader) preloader.classList.add('hidden');
+                    document.body.classList.remove('is-loading');
+                }, 250);
+            }
+
+            function markDone() {
+                loaded++;
+                const percent = total > 0 ? Math.round((loaded / total) * 100) : 100;
+                if (bar) bar.style.width = `${percent}%`;
+                if (text) text.textContent = `Đang kết nối vũ trụ... ${percent}%`;
+                if (loaded >= total) finishLoading();
+            }
+
+            const safetyTimer = setTimeout(finishLoading, 5000);
+
+            if (total === 0) {
+                clearTimeout(safetyTimer);
+                finishLoading();
+                return;
+            }
+
+            imgs.forEach(imgEl => {
                 const index = imgEl.dataset.imgIndex;
                 const placeholder = document.getElementById(`placeholder-img-${index}`);
-                probeNumberedImage(index, (src) => {
-                    imgEl.src = src;
-                    imgEl.style.display = "block";
-                    if (placeholder) placeholder.style.display = "none";
-                });
+                probeNumberedImage(
+                    index,
+                    (src) => {
+                        imgEl.src = src;
+                        imgEl.style.display = "block";
+                        if (placeholder) placeholder.style.display = "none";
+                        markDone();
+                    },
+                    () => {
+                        markDone();
+                    }
+                );
             });
         }
 
@@ -1373,7 +1509,7 @@
             let readerInfo = typeof READER_PERSONAS !== 'undefined' ? (READER_PERSONAS[selectedReader] || READER_PERSONAS["amelia"]) : { displayName: selectedReader, title: selectedReader };
 
             showReading(); isProcessing = true; btnShuffle.disabled = true;
-            readingContent.innerHTML = `<span class="loading-dots" style="color:var(--gold-border);font-weight:500;">Đang giải mã tín hiệu từ các lá bài</span>`;
+            readingContent.innerHTML = `<span class="loading-dots" style="color:var(--slate-primary);font-weight:500;">Đang giải mã tín hiệu từ các lá bài</span>`;
             chatContainer.style.display = "none"; chatHistory.innerHTML = "";
 
             let promptText = typeof buildMainReadingPrompt === 'function'
@@ -1430,7 +1566,7 @@
         function shuffleDeck() {
             if (isProcessing || btnShuffle.disabled) return;
             let spreadHTML = typeof SPREAD_DESCRIPTIONS !== 'undefined' ? stripEmojis(SPREAD_DESCRIPTIONS[spreadSelect.value] || "") : "<strong>Sẵn sàng kết nối</strong>";
-            board.innerHTML = `<div class="info-card-wrap animate__animated animate__fadeIn"><div class="info-card-inner">${spreadHTML}<br><span class="loading-dots" style="color:var(--gold-border);font-style:italic;">Đang xào trộn các lá bài</span></div></div>`;
+            board.innerHTML = `<div class="info-card-wrap animate__animated animate__fadeIn"><div class="info-card-inner">${spreadHTML}<br><span class="loading-dots" style="color:var(--slate-primary);font-style:italic;">Đang xào trộn các lá bài</span></div></div>`;
             board.className = "tarot-board"; hideReading(); btnDraw.disabled = true;
             currentTarotDeck = [...tarotDeck].sort(() => Math.random() - 0.5);
             currentLenormandDeck = [...lenormandDeck].sort(() => Math.random() - 0.5);
